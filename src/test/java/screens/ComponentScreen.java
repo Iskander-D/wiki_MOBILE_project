@@ -1,4 +1,4 @@
-package Screens;
+package screens;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;

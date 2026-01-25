@@ -1,8 +1,8 @@
 package test;
 
-import Screens.ComponentScreen;
-import Screens.OnboardingScreen;
-import Screens.SearchScreen;
+import screens.ComponentScreen;
+import screens.OnboardingScreen;
+import screens.SearchScreen;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
