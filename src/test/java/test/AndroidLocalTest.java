@@ -7,10 +7,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.exist;
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static io.qameta.allure.Allure.step;
 
@@ -23,6 +24,10 @@ public class AndroidLocalTest extends TestBase {
     @Test
     @DisplayName("Проверка онбординг-страниц ")
     void onBoardingPagesTest() {
+        step("Убрать предупреждение о 16КБ версии", () -> {
+            $(AppiumBy.id("android:id/button1")).shouldBe(visible, Duration.ofSeconds(3))
+                                                                       .click();   // ждём до 10 секун
+        });
         step("Проверить первую страницу", () -> {
             $(AppiumBy.id("org.wikipedia.alpha:id/primaryTextView"))
                     .shouldHave(text("The Free Encyclopedia …in over 300 languages"));
@@ -40,8 +45,8 @@ public class AndroidLocalTest extends TestBase {
         });
         step("Проверить четвертую страницу", () -> {
             $(AppiumBy.id("org.wikipedia.alpha:id/primaryTextView"))
-                    .shouldHave(text("Send anonymous data"));
-            $(AppiumBy.id("org.wikipedia.alpha:id/acceptButton")).click();
+                    .shouldHave(text("Data & Privacy "));
+            $(AppiumBy.id("org.wikipedia.alpha:id/fragment_onboarding_done_button")).click();
         });
     }
 

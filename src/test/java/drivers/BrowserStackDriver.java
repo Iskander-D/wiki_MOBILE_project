@@ -23,12 +23,9 @@ public class BrowserStackDriver implements WebDriverProvider {
 
         caps.setCapability("browserstack.user", config.browserstackUser());
         caps.setCapability("browserstack.key", config.browserstackKey());
-
         caps.setCapability("app", config.app());
-
         caps.setCapability("device", config.device());
         caps.setCapability("os_version", config.osVersion());
-
         caps.setCapability("project", config.project());
         caps.setCapability("build", config.build());
         caps.setCapability("name", config.name());
