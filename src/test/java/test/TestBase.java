@@ -15,26 +15,31 @@ import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
 
 public class TestBase {
-    public static String deviceHost = System.getProperty("deviceHost");
 
+    private static final String DEVICE_HOST = System.getProperty("deviceHost", "local");
     @BeforeAll
-    static void beforeAll() {
-        if (deviceHost == null) {
-            deviceHost = "local"; //todo не забываем поменять на remote для BS
+    static void configureDriver() {
+        String host = DEVICE_HOST.toLowerCase().trim();
 
-
-        }
-        switch (deviceHost) {
-            case "remote":
+        switch (host) {
+            case "browserstack", "bs", "remote-bs" -> {
                 Configuration.browser = BrowserStackDriver.class.getName();
-                break;
-            case "local":
+            }
+            case "local", "emulation", "emulator" -> {
                 Configuration.browser = LocalDriver.class.getName();
-                break;
+
+            }
+            default -> throw new IllegalArgumentException("Неизвестный deviceHost: " + host +
+                    ". Допустимые: local, emulation, browserstack, bs, remote-bs");
         }
+
         Configuration.browserSize = null;
         Configuration.timeout = 30000;
+        Configuration.pageLoadTimeout = 30000;
+        Configuration.pageLoadStrategy = "eager";
+
     }
+
 
     @BeforeEach
     void beforeEach() {
@@ -44,7 +49,7 @@ public class TestBase {
 
     @AfterEach
     void afterEach() {
-        if (deviceHost.equals("remote")) {
+        if (DEVICE_HOST.equals("remote")) {
             Attach.pageSource();
 
             String sessionId = Selenide.sessionId().toString();
@@ -52,7 +57,7 @@ public class TestBase {
 
             Attach.addVideo(sessionId);
         }
-        if (deviceHost.equals("local")) {
+        if (DEVICE_HOST.equals("local")) {
             Attach.screenshotAs("Last screenshot");
             Attach.pageSource();
 
